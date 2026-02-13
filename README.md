@@ -84,8 +84,11 @@ client = PaySpaceClient(
 # Authenticate and get access token
 token = client.authenticate()
 
-# The client will automatically use this token for all subsequent requests
+# Get available companies (returned during authentication)
 companies = client.get_available_companies()
+
+# Or fetch companies via API
+companies = client.get_companies()
 ```
 
 ### 2. Pre-existing Access Token
@@ -551,11 +554,22 @@ def get_all_employees(client, company_id):
 lookup_cache = {}
 
 def get_cached_lookup(client, company_id, lookup_name):
+    """
+    Cache lookup data to avoid repeated API calls.
+    lookup_name should be like 'currency', 'job', 'marital_status', etc.
+    """
     cache_key = f"{company_id}_{lookup_name}"
     if cache_key not in lookup_cache:
-        method = getattr(client, f"get_{lookup_name}_lookup")
-        lookup_cache[cache_key] = method(company_id)
+        try:
+            method = getattr(client, f"get_{lookup_name}_lookup")
+            lookup_cache[cache_key] = method(company_id)
+        except AttributeError:
+            raise ValueError(f"Unknown lookup type: {lookup_name}")
     return lookup_cache[cache_key]
+
+# Usage example
+currencies = get_cached_lookup(client, company_id, "currency")
+jobs = get_cached_lookup(client, company_id, "job")
 ```
 
 ## Troubleshooting
