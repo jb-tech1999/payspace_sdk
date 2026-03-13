@@ -1,0 +1,21 @@
+Metadata-Version: 2.4
+Name: payspace_sdk
+Version: 0.1.0
+Summary: A simple SDK for interacting with the Payspace API
+Home-page: https://github.com/jb-tech1999/payspace_sdk
+Author: Jandre Badenhorst
+Author-email: j.badenhorst@decisioninc.com
+Classifier: Intended Audience :: Developers
+Classifier: Operating System :: POSIX :: Linux
+Classifier: Programming Language :: Python :: 3
+Classifier: Programming Language :: Python :: 3.10
+Classifier: Programming Language :: Python :: 3.11
+Classifier: Programming Language :: Python :: 3.12
+Classifier: Programming Language :: Python :: 3.13
+Requires-Dist: requests
+Dynamic: author
+Dynamic: author-email
+Dynamic: classifier
+Dynamic: home-page
+Dynamic: requires-dist
+Dynamic: summary
