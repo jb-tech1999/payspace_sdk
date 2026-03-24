@@ -96,9 +96,10 @@ class PaySpaceClient:
             raise ValueError("client_id and client_secret are required for authentication")
         
         data = {
-            'api-scope': 'api.read_only',
+            'grant_type': 'client_credentials',
             'client_id': self.client_id,
-            'client_secret': self.client_secret
+            'client_secret': self.client_secret,
+            'scope': 'api.read_only'
         }
         headers = {
             'Content-Type': 'application/x-www-form-urlencoded'

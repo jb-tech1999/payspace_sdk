@@ -1,3 +1,4 @@
+README.md
 setup.py
 payspace_sdk/__init__.py
 payspace_sdk/payspace_sdk.py
