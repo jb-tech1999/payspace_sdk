@@ -856,32 +856,36 @@ class PaySpaceClient:
         """
         Get employee skills
         
-        Endpoint: /{companyId}/EmployeeSkills
+        Endpoint: /{companyId}/EmployeeSkill
         Sequence: Sequence_EmployeeSkills
-        
+
+        DEC-012: v2.0 uses singular "EmployeeSkill" (no /all).
+
         Args:
             company_id: Company identifier
             
         Returns:
             List of employee skill records
         """
-        endpoint = f"{company_id}/EmployeeSkills"
+        endpoint = f"{company_id}/EmployeeSkill"
         return self._make_request(endpoint).get('value', [])
 
     def get_employee_qualifications(self, company_id: int) -> List[Dict]:
         """
         Get employee qualifications
         
-        Endpoint: /{companyId}/EmployeeQualifications
+        Endpoint: /{companyId}/EmployeeQualification/all
         Sequence: Sequence_EmployeeQualifications
-        
+
+        DEC-012: v2.0 uses singular "EmployeeQualification/all" (includes terminated).
+
         Args:
             company_id: Company identifier
             
         Returns:
             List of employee qualification records
         """
-        endpoint = f"{company_id}/EmployeeQualifications"
+        endpoint = f"{company_id}/EmployeeQualification/all"
         return self._make_request(endpoint).get('value', [])
 
     # =============================
@@ -1007,24 +1011,28 @@ class PaySpaceClient:
         """
         Get employee custom forms
         
-        Endpoint: /{companyId}/EmployeeCustomForms
+        Endpoint: /{companyId}/EmployeeCustomForm
         Sequence: Sequence_EmployeeCustomForms
-        
+
+        DEC-012: v2.0 uses singular "EmployeeCustomForm".
+
         Args:
             company_id: Company identifier
             
         Returns:
             List of employee custom form records
         """
-        endpoint = f"{company_id}/EmployeeCustomForms"
+        endpoint = f"{company_id}/EmployeeCustomForm"
         return self._make_request(endpoint).get('value', [])
 
     def get_company_custom_forms(self, company_id: int) -> List[Dict]:
         """
         Get company custom forms
         
-        Endpoint: /{companyId}/CompanyCustomForms
+        Endpoint: /{companyId}/CompanyCustomForm
         Sequence: Sequence_CompanyCustomForms
+
+        DEC-012: v2.0 uses singular "CompanyCustomForm".
         
         Args:
             company_id: Company identifier
@@ -1032,7 +1040,7 @@ class PaySpaceClient:
         Returns:
             List of company custom form records
         """
-        endpoint = f"{company_id}/CompanyCustomForms"
+        endpoint = f"{company_id}/CompanyCustomForm"
         return self._make_request(endpoint).get('value', [])
 
     # =============================
@@ -1184,16 +1192,37 @@ class PaySpaceClient:
         """
         Get currency exchange rates (CurrencyExchangeRates.dax)
         
-        Endpoint: /CompanyGroupExchangeRate/company/{companyId}
+        Endpoint: /{companyId}/CompanyGroupExchangeRate
         Sequence: Sequence_CompanyGroupExchangeRate
-        
+
+        DEC-012: v2.0 path is {companyId}/CompanyGroupExchangeRate.
+
         Args:
             company_id: Company identifier
             
         Returns:
             List of exchange rate records
         """
-        endpoint = f"CompanyGroupExchangeRate/company/{company_id}"
+        endpoint = f"{company_id}/CompanyGroupExchangeRate"
+        return self._make_request(endpoint).get('value', [])
+
+    def get_job_management(self, company_id: int) -> List[Dict]:
+        """
+        Get job management records
+
+        Endpoint: /{companyId}/JobManagement
+        Sequence: Sequence_JobManagement
+
+        DEC-007: JobManagement endpoint confirmed live in v2.0
+        (38 columns, self-referencing hierarchy).
+
+        Args:
+            company_id: Company identifier
+
+        Returns:
+            List of job management records
+        """
+        endpoint = f"{company_id}/JobManagement"
         return self._make_request(endpoint).get('value', [])
 
     # =============================
